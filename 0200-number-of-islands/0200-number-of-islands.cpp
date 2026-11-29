@@ -1,34 +1,31 @@
 class Solution {
 public:
+    vector<vector<int>> dis = {{-1,0},{1,0},{0,-1},{0,1}};
+
+    void dfs(int i,int j,vector<vector<char>>& grid){
+        int n = grid.size();
+        int m = grid[0].size();
+        grid[i][j] = '0';
+        
+        for(int k = 0;k<4;k++){
+            int dx = i + dis[k][0];
+            int dy = j + dis[k][1];
+
+            if(dx>=0 && dy>=0 && dx<n && dy<m && grid[dx][dy]=='1'){
+                dfs(dx,dy,grid);
+            }
+        }
+    }
+
     int numIslands(vector<vector<char>>& grid) {
-        int m = grid.size();
-        int n = grid[0].size();
-
-        queue<pair<int,int>> q;
-
-        vector<vector<int>> dir = {{-1,0},{1,0},{0,-1},{0,1}};
-
+        int n = grid.size();
+        int m = grid[0].size();
         int cnt = 0;
-        for(int i = 0;i<m;i++){
-            for(int j = 0;j<n;j++){
+        for(int i = 0;i<n;i++){
+            for(int j= 0;j<m;j++){
                 if(grid[i][j]=='1'){
                     cnt++;
-                    q.push({i,j});
-                    grid[i][j] = '0';
-                    while(!q.empty()){
-                    int x = q.front().first;
-                    int y = q.front().second;
-                    q.pop();
-                    for(int i = 0;i<4;i++){
-                        int dx = dir[i][0] + x;
-                        int dy = dir[i][1] + y;
-
-                        if(dx>=0 && dy>=0 && dx<m && dy<n && grid[dx][dy]=='1'){
-                            q.push({dx,dy});
-                            grid[dx][dy] = '0';
-                        }
-                    }       
-                    }
+                    dfs(i,j,grid);
                 }
             }
         }
