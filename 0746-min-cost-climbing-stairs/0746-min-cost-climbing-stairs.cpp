@@ -1,25 +1,21 @@
-// i can start either with step 1 or step 2 and i have to return the min cost 
-// here dp[i] means the min cost to reach stair i .
 class Solution {
-public:
-    int solve(int idx,vector<int>& dp,vector<int>& cost){
-        int n = cost.size();
-        if(idx>=n){
-            return 0;
-        }
-        if(dp[idx]!=-1){
-            return dp[idx];
-        }
-        int left = cost[idx] + solve(idx+1,dp,cost) ;
-        int right = cost[idx] + solve(idx+2,dp,cost);
+private:
+    int ans(vector<int>& cost, int n, vector<int>& dp){
+        if(n == 0 || n==1) return cost[n];
 
-        return dp[idx] = min(left,right);
+        if(dp[n]!=-1) return dp[n];
+
+        int fs  = cost[n] + ans(cost,n-1,dp);
+        int ss = cost[n] + ans(cost,n-2,dp);
+
+        return dp[n] = min(fs, ss);
 
     }
 
+public:
     int minCostClimbingStairs(vector<int>& cost) {
         int n = cost.size();
-        vector<int> dp(n+1,-1);
-        return min(solve(0,dp,cost),solve(1,dp,cost));
+        vector<int> dp(n,-1);
+        return min(ans(cost,n-1,dp), ans(cost,n-2,dp));
     }
 };
